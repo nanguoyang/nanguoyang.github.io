@@ -1,0 +1,20 @@
+title: Homepage
+url: "https://nanguoyang.github.io"
+baseurl: ""
+profile_url: "https://github.com/nanguoyang"
+name: Guoyang Nan 南郭扬
+description: "Guoyang Nan 南郭扬的个人主页和博客 · Personal homepage and blog of Guoyang Nan."
+lang: zh-Hans
+timezone: Asia/Shanghai
+permalink: /blog/:title/
+markdown: kramdown
+exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, vendor, dist]
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: single
+
+# 如使用 Google Search Console 的 HTML 标记验证，可在此填写 content 属性的值。
+google_site_verification: ""

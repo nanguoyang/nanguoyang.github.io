@@ -1,0 +1,19 @@
+<aside class="sidebar sticky" aria-label="Guoyang Nan 南郭扬">
+  <div itemscope itemtype="https://schema.org/Person">
+    <div class="author__avatar">
+      <img class="author__avatar" itemprop="image" src="{{ '/images/profile.png' | relative_url }}" alt="{{ site.name }}">
+    </div>
+    <div class="author__content">
+      <h3 class="author__name" itemprop="name">{{ site.name }}</h3>
+      <p class="author__bio">Personal homepage &amp; blog</p>
+    </div>
+    <div class="author__urls-wrapper">
+      <button type="button" class="btn btn--inverse" aria-expanded="false" aria-controls="profile-links">Follow</button>
+      <ul class="author__urls social-icons" id="profile-links">
+        {% if site.profile_url %}<li><a href="{{ site.profile_url | escape }}" itemprop="sameAs"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>{% endif %}
+        <li><a href="{{ '/#posts' | relative_url }}"><i class="fas fa-fw fa-book" aria-hidden="true"></i> Posts</a></li>
+        <li><a href="{{ '/feed.xml' | relative_url }}"><i class="fas fa-fw fa-rss" aria-hidden="true"></i> RSS</a></li>
+      </ul>
+    </div>
+  </div>
+</aside>

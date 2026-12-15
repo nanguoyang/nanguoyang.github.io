@@ -1,0 +1,29 @@
+<style>
+  .academic-home .author__name, .academic-home .page__title { word-break: keep-all; text-wrap: wrap; }
+  @media (min-width: 57.8125em) and (max-width: 79.99em) {
+    .academic-home .sidebar .author__name { font-size: 1rem; }
+  }
+  @media (max-width: 360px) {
+    .academic-home .page__title { font-size: 8.6vw; }
+  }
+  .post-summary { margin-top: .3em; color: #576980; font-size: .92em; }
+  .post-heading { margin-bottom: .2em; }
+  .page__content [lang="zh-Hans"] { line-height: 1.85; }
+  .page__content :target { scroll-margin-top: 6rem; }
+  .academic-home .sidebar { z-index: 2; }
+  .academic-home .sidebar .author__urls { z-index: 1; width: max-content; min-width: 100%; }
+  .author__urls-wrapper button[aria-expanded="true"] + .author__urls { display: block; }
+  @media (max-width: 57.8124em) {
+    .academic-home .sidebar .author__urls { min-width: 8.5rem; }
+  }
+  @media (max-width: 359px) {
+    .greedy-nav a { margin-inline: .55rem; }
+    .academic-home .sidebar .author__name { font-size: 0.9rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .academic-home #main, .academic-home .masthead, .academic-home .page__footer { animation: none; }
+  }
+</style>
