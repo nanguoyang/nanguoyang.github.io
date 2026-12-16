@@ -4,9 +4,7 @@ order: 4
 example: true  # 换成自己的内容后，把 true 改为 false
 ---
 
-<small>
-* denotes equal contribution. Full list available on <a href="https://scholar.google.com/citations?user=6uuAEdkAAAAJ&hl=en">Google Scholar</a>.
-</small>
+<small>&#42; denotes equal contribution. Full list available on <a href="https://scholar.google.com/citations?user=6uuAEdkAAAAJ&hl=en">Google Scholar</a>.</small>
 
 ### 3D/4D World Model
 
