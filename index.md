@@ -4,19 +4,20 @@ title: Guoyang Nan 南郭扬
 permalink: /
 ---
 
-## Biography
+{% assign sections = site.sections | sort: "order" %}
+{% assign examples = sections | where: "example", true %}
+{% if examples.size > 0 %}
+<div class="template-note" data-nosnippet>
+  「示例」内容来自 <a href="{{ site.data.navigation.example_url }}">Ruijie Zhu 的主页</a>，仅供参考。
+</div>
+{% endif %}
 
-Hi, I’m Guoyang Nan. Welcome to my personal homepage and blog.
-{:lang="en"}
-
-你好，我是南郭扬。这里是我的个人主页，往下可以读到我的[博客文章](#posts)。
-{:lang="zh-Hans"}
-
-## Posts
-
-{% for post in site.posts %}
-<div class="post-item" lang="zh-Hans">
-  <h3 class="post-heading"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-  <p class="post-summary"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time> · {{ post.summary | escape }}</p>
+{% for item in sections %}
+<div class="homepage-section">
+  <h2 id="{{ item.slug }}">{{ item.title | escape }}{% if item.example %}<a class="edit-example" href="{{ site.data.navigation.edit_base }}{{ item.relative_path }}" target="_blank" rel="noopener" aria-label="在 GitHub 编辑 {{ item.title | escape }} 示例">示例 <i class="fas fa-pen" aria-hidden="true"></i></a>{% endif %}</h2>
+  <div{% if item.example %} data-nosnippet lang="en"{% endif %}>
+    {{ item.content | markdownify }}
+  </div>
+  {% if item.slug == "posts" %}{% include blog-list.html %}{% endif %}
 </div>
 {% endfor %}

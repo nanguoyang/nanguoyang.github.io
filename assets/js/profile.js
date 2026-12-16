@@ -13,3 +13,19 @@ document.addEventListener('keydown', event => {
     follow.focus();
   }
 });
+
+const menu = document.querySelector('.menu-toggle');
+function setMenuOpen(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  menu.classList.toggle('close', open);
+}
+menu.addEventListener('click', () => setMenuOpen(menu.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenuOpen(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenuOpen(false);
+    menu.focus();
+  }
+});

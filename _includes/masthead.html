@@ -2,15 +2,12 @@
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
-        <ul class="visible-links">
+        <button type="button" class="menu-toggle" aria-controls="menu-links" aria-expanded="false" aria-label="导航菜单"><div class="navicon"></div></button>
+        <ul class="visible-links" id="menu-links">
           <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}/">{{ site.title }}</a></li>
-          {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
-              {% assign domain = '' %}
-              {% else %}
-              {% assign domain = base_path %}
-            {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
+          {% assign sections = site.sections | sort: "order" %}
+          {% for item in sections %}
+            <li class="masthead__menu-item"><a href="{{ base_path }}/#{{ item.slug }}">{{ item.title | escape }}</a></li>
           {% endfor %}
         </ul>
       </nav>

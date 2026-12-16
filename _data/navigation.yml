@@ -1,5 +1,2 @@
-main:
-  - title: Biography
-    url: /#biography
-  - title: Posts
-    url: /#posts
+example_url: "https://ruijiezhu94.github.io/ruijiezhu/"
+edit_base: "https://github.com/nanguoyang/nanguoyang.github.io/edit/main/"

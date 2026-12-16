@@ -26,4 +26,42 @@
   @media (prefers-reduced-motion: reduce) {
     .academic-home #main, .academic-home .masthead, .academic-home .page__footer { animation: none; }
   }
+  .academic-home .page__content .template-note {
+    color: var(--academic-muted);
+    font-size: .85rem;
+    line-height: 1.65;
+    margin-top: -1.2rem;
+  }
+  .academic-home .template-note + .homepage-section h2 { margin-top: 1.6em; }
+  .academic-home .page__content h2 .edit-example {
+    float: right;
+    color: var(--academic-accent);
+    font: 500 .75rem/1.8 -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: 0;
+    text-decoration: none;
+    padding: 0 .4rem;
+    border-radius: 4px;
+    background: var(--academic-accent-soft);
+  }
+  .edit-example i { font-size: .65rem; margin-left: .18rem; }
+  .academic-home .page__content h2 .edit-example:is(:hover, :focus-visible) { text-decoration: underline; }
+  .academic-home .page__content { overflow-wrap: anywhere; }
+  .academic-home .greedy-nav .menu-toggle { display: none; }
+  @media (max-width: 75em) {
+    .academic-home .greedy-nav .visible-links { display: flex; align-items: center; flex-wrap: wrap; }
+    .academic-home .greedy-nav .visible-links li:nth-child(n+3) { display: block; flex-basis: 100%; }
+    .academic-home .greedy-nav .visible-links li:nth-child(n+3) a { margin: 0; }
+    .js .academic-home .greedy-nav .menu-toggle {
+      display: block;
+      height: 2.15rem;
+      border-radius: 4px;
+      background: var(--academic-accent);
+      z-index: 1;
+    }
+    .js .menu-toggle[aria-expanded="false"] + .visible-links li:nth-child(n+3) { display: none; }
+    .academic-home .greedy-nav .visible-links { max-height: 75vh; overflow-y: auto; }
+  }
+  @media (max-width: 359px) {
+    .academic-home .page__content h2 { font-size: 1.15rem; }
+  }
 </style>

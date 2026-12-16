@@ -8,6 +8,9 @@ lang: zh-Hans
 timezone: Asia/Shanghai
 permalink: /blog/:title/
 markdown: kramdown
+collections:
+  sections:
+    output: false
 exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, vendor, dist]
 defaults:
   - scope:
