@@ -18,6 +18,6 @@ permalink: /
   <div{% if item.example %} data-nosnippet lang="en"{% endif %}>
     {{ item.content | markdownify }}
   </div>
-  {% if item.slug == "posts" %}{% include blog-list.html %}{% endif %}
+  {% if item.slug == "blogs" %}{% include blog-list.html %}{% endif %}
 </div>
 {% endfor %}

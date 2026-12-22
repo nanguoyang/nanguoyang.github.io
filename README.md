@@ -20,8 +20,11 @@
 | 获奖 | [awards.md](_sections/awards.md) |
 | 学术服务 | [academic-services.md](_sections/academic-services.md) |
 | 推荐文章链接 | [posts.md](_sections/posts.md) |
+| 博客栏目标题和顺序 | [blogs.md](_sections/blogs.md) |
 
-博客文章放在 [`_posts`](./_posts)，文件名按 `YYYY-MM-DD-英文短标题.md` 编写，会自动显示在 Posts 栏目。头像文件是 [`images/profile.png`](./images/profile.png)，侧栏链接在 [`_includes/sidebar.html`](./_includes/sidebar.html)。
+在 [`_posts`](./_posts) 中按 `YYYY-MM-DD-英文短标题.md` 新建文章，参考[头像这篇博客](_posts/2026-12-15-avatar.md)填写标题和可选的摘要。首页 [Blogs](https://nanguoyang.github.io/#blogs) 自动按日期从新到旧列出文章，点击标题进入独立正文页。Posts 保留推荐链接。
+
+头像文件是 [`images/profile.png`](./images/profile.png)，侧栏链接在 [`_includes/sidebar.html`](./_includes/sidebar.html)。
 
 ## 示例来源
 
