@@ -10,6 +10,28 @@
   .post-heading { margin-bottom: .2em; }
   .page__content [lang="zh-Hans"] { line-height: 1.85; }
   .page__content :target { scroll-margin-top: 6rem; }
+  #experiences + div:has(> .xdu-mark) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 31%;
+    gap: 3%;
+    align-items: center;
+  }
+  #experiences + div > ul { margin-block: 0; }
+  #experiences + div > ul > li:last-child { margin-bottom: 0; }
+  #experiences + div li > span { display: inline-block; vertical-align: top; text-wrap: balance; }
+  /* The supplied sheet has two marks. Show only the solid red version at the bottom. */
+  .xdu-mark img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 682 / 188;
+    object-fit: cover;
+    object-position: center bottom;
+    filter: contrast(1.08);
+  }
+  @media (max-width: 40em) {
+    #experiences + div > ul { padding-left: 1.12em; font-size: .9rem; line-height: 1.55; }
+  }
   .academic-home .sidebar { z-index: 2; }
   .academic-home .sidebar .author__urls { z-index: 1; width: max-content; min-width: 100%; }
   .author__urls-wrapper button[aria-expanded="true"] + .author__urls { display: block; }
