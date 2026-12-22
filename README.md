@@ -26,3 +26,9 @@
 ## 示例来源
 
 标有「示例」的个人经历、论文、报告及相关配图取自 [Ruijie Zhu 的学术主页](https://ruijiezhu94.github.io/ruijiezhu/)和[原项目](https://github.com/RuijieZhu94/ruijiezhu)，用于展示版式。页面采用 Academic Pages 和 Minimal Mistakes 主题，保留[原许可](./LICENSE)。
+
+## 访客地球
+
+首页的 [地球脚本](assets/js/globe.js) 使用 [Natural Earth](https://www.naturalearthdata.com/) 的陆地和城市数据，辅以首都及行政中心坐标。北京是固定终点。图中每条线代表一个来源国家或地区，不能据此推断个人位置或人数。中国境内访问只显示北京。没有其他来源时可手动切换示例，示例不会写入统计。
+
+[统计接口](https://guoyang-visitor-globe.fast-moth-8070.chatgpt.site/countries) 由独立的 ChatGPT Sites 项目托管。仅正式首页发出统计请求。服务按边缘网络识别的国家或地区代码合并记录，数据库只保存代码和最近一次访问的 UTC 日期。公开列表涵盖最近 30 个 UTC 日，写入时清理过期记录。开启 DNT 或 GPC 时只读。网络代理可能影响来源判断。拖动或用方向键旋转，空格键暂停或继续。
