@@ -1,14 +1,11 @@
 ---
 title: Experiences
 order: 3
-example: true  # 换成自己的内容后，把 true 改为 false
+example: false  # 换成自己的内容后，把 true 改为 false
 ---
 
-*   Jan 2026 - Present: Ph.D. Student, NTU
-*   May 2025 - Dec. 2025: Research Intern, Tencent ARC Lab (Tencent Project Up)
-*   Aug. 2024 - Mar. 2025: Research Intern, Shanghai AI Lab
-*   Sept. 2022 - Jun. 2025: M.S. Student, USTC
-*   Sept. 2018 - July 2022: Undergraduate Student, Honors College, NWPU
+*   Sept. 2024 - Present: Ph.D. Student, XDU
+*   Sept. 2020 - July 2024: Undergraduate Student, XDU
 
 <div class="institution-logos" aria-label="Affiliated institutions">
   <a href="https://en.nwpu.edu.cn/" title="Northwestern Polytechnical University"><img loading="lazy" decoding="async" src="/images/examples/logo_NWPU.png" alt="NWPU"></a>
