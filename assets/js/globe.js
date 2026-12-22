@@ -3,8 +3,8 @@
   if (!box) return;
   const canvas = box.querySelector('canvas'), ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const label = box.querySelector('span'), toggle = box.querySelector('button');
-  const info = box.querySelector('a'), sidebar = box.parentElement;
+  const demoLabel = box.querySelector('div'), toggle = box.querySelector('button');
+  const sidebar = box.parentElement;
   const wide = matchMedia('(min-width: 57.8125em)');
   function place() {
     if (wide.matches) sidebar.append(box);
@@ -163,12 +163,11 @@
     const codes = demo ? ['GB','SG','JP','IN','AU','EG'] : real;
     const origins = codes.filter(code=>code!=='CN');
     routes=origins.map(route);
-    info.textContent=demo?'示例弧线':'访客来源';
-    label.textContent=demo?' · 北京':failed?' · 暂不可用':real.length?' · 近 30 天':' · 暂无数据';
+    demoLabel.hidden=!demo;
     toggle.hidden=origins.length>0 && !demo;
     toggle.textContent=demo?'返回访客地球':'预览示例弧线';
     const names=new Intl.DisplayNames(['zh-Hans'],{type:'region'});
-    const summary=(demo?'示例':'近 30 天')+' · '+
+    const summary=(demo?'示例 · ':failed?'暂不可用 · ':'')+
       (codes.length ? codes.map(code=>names.of(code)).join('、')+' → 北京' : '北京');
     canvas.title=summary;
     canvas.setAttribute('aria-label',summary+'。方向键旋转，空格键暂停或继续。');
@@ -179,7 +178,7 @@
   const live=location.origin==='https://nanguoyang.github.io';
   const optOut=navigator.globalPrivacyControl || navigator.doNotTrack==='1';
   if (!live) { demo=true; show(); return; }
-  fetch(info.href+'countries',{
+  fetch(box.dataset.endpoint,{
     method:optOut?'GET':'POST', credentials:'omit', referrerPolicy:'no-referrer',
     signal:AbortSignal.timeout(8000)
   }).then(async response=>{

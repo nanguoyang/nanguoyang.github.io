@@ -17,12 +17,12 @@
     </div>
   </div>
   {% if page.url == "/" %}
-  <div class="visitor-earth" hidden>
+  <div class="visitor-earth" data-endpoint="https://guoyang-visitor-globe.fast-moth-8070.chatgpt.site/countries" hidden>
     <canvas width="420" height="420" tabindex="0" role="img"
-      aria-label="访客来源地球，可拖动或使用方向键旋转，空格键暂停或继续"></canvas>
-    <div><a href="https://guoyang-visitor-globe.fast-moth-8070.chatgpt.site/" title="按国家或地区汇总，使用首都或行政中心示意。查看统计说明">访客来源</a><span></span></div>
+      aria-label="访客地球，可拖动或使用方向键旋转，空格键暂停或继续"></canvas>
+    <div hidden>示例弧线 · 北京</div>
     <button type="button" hidden>预览示例弧线</button>
   </div>
-  <script defer src="{{ '/assets/js/globe.js' | relative_url }}?v=2"></script>
+  <script defer src="{{ '/assets/js/globe.js' | relative_url }}?v=3"></script>
   {% endif %}
 </aside>
