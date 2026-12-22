@@ -47,6 +47,9 @@
   .academic-home .page__content h2 .edit-example:is(:hover, :focus-visible) { text-decoration: underline; }
   .academic-home .page__content { overflow-wrap: anywhere; }
   .academic-home .greedy-nav .menu-toggle { display: none; }
+  @media (min-width: 75em) {
+    .academic-home .masthead__inner-wrap { max-width: 1280px; }
+  }
   @media (max-width: 75em) {
     .academic-home .greedy-nav .visible-links { display: flex; align-items: center; flex-wrap: wrap; }
     .academic-home .greedy-nav .visible-links li:nth-child(n+3) { display: block; flex-basis: 100%; }
