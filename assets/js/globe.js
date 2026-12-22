@@ -43,25 +43,9 @@
     });
   }
 
-  let real = [], routes = [], demo = false, failed = false, time = 0, yaw = 79, pitch = 23;
-  let manual = false;
-  function positionCamera() {
-    if (manual) return;
-    // Follow successive great-circle midpoints so distant origins are also visible.
-    if (!routes.length || demo) {
-      yaw=79+38*sin(time/10); pitch=23;
-      return;
-    }
-    const index = Math.floor(time/8)%routes.length;
-    function view(i) {
-      const [x,y,z]=routes[i][32];
-      return [Math.atan2(x,z)/rad, Math.atan2(y,hypot(x,z))/rad];
-    }
-    const [lon,lat]=view(index), [nextLon,nextLat]=view((index+1)%routes.length);
-    const blend=(1-cos(Math.PI*Math.max(0,(time%8-3)/5)))/2;
-    yaw=lon+((nextLon-lon+540)%360-180)*blend+8*sin(time/4);
-    pitch=lat+(nextLat-lat)*blend-8;
-  }
+  const degreesPerSecond = 360 / 90;
+  let real = [], routes = [], demo = false, failed = false;
+  let time = 0, yaw = 110, pitch = 23;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = reduce.matches, drag = null, visible = false, frame = 0, last = 0;
   ctx.setTransform(2,0,0,2,210,210);
@@ -101,7 +85,7 @@
       const dx=dest[0]-sx, dy=dest[1]-sy, dist=hypot(dx,dy);
       // Taper the bend near the rim to keep high arcs inside the canvas.
       const room=100-Math.max(...points.map(([x,y])=>hypot(x,y)));
-      const tilt=(dx<0?-1:1)*Math.min(.32,16/(dist||1),room/(dist||1));
+      const tilt=Math.tanh(dx/12)*Math.min(.32,16/(dist||1),room/(dist||1));
       ctx.beginPath();
       let pen=false;
       for(let i=0; i<points.length; i++) {
@@ -133,7 +117,8 @@
       const dt=last ? Math.min(.1,(now-last)/1000) : 0;
       last=now;
       time+=dt;
-      positionCamera();
+      // Change longitude only, leaving the polar axis at the user's chosen tilt.
+      yaw=(yaw - degreesPerSecond*dt) % 360;
       draw();
     }
     frame=requestAnimationFrame(tick);
@@ -147,17 +132,25 @@
   document.addEventListener('visibilitychange',sync);
   reduce.addEventListener('change',()=>{paused=reduce.matches;sync();});
   function rotate(dx,dy) {
-    manual=true; yaw+=dx; pitch=Math.max(-85,Math.min(85,pitch+dy)); draw();
+    yaw+=dx; pitch=Math.max(-85,Math.min(85,pitch+dy)); draw();
   }
   canvas.onpointerdown=e=>{
-    canvas.setPointerCapture(e.pointerId); drag=[e.clientX,e.clientY]; sync();
+    if(drag || e.button!==0) return;
+    canvas.setPointerCapture(e.pointerId);
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+    sync();
   };
   canvas.onpointermove=e=>{
-    if(!drag) return;
-    rotate((drag[0]-e.clientX)*.85,(e.clientY-drag[1])*.85);
-    drag=[e.clientX,e.clientY];
+    if(drag?.id!==e.pointerId) return;
+    rotate((drag.x-e.clientX)*.85,(e.clientY-drag.y)*.85);
+    drag.x=e.clientX; drag.y=e.clientY;
   };
-  canvas.onlostpointercapture=()=>{drag=null;sync();};
+  function finishDrag(e) {
+    if(drag?.id!==e.pointerId) return;
+    drag=null;
+    sync();
+  }
+  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=finishDrag;
   canvas.onkeydown=e=>{
     const step={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,10],ArrowDown:[0,-10]}[e.key];
     if(step) rotate(...step);
@@ -170,7 +163,6 @@
     const codes = demo ? ['GB','SG','JP','IN','AU','EG'] : real;
     const origins = codes.filter(code=>code!=='CN');
     routes=origins.map(route);
-    time=0; manual=false; positionCamera();
     info.textContent=demo?'示例弧线':'访客来源';
     label.textContent=demo?' · 北京':failed?' · 暂不可用':real.length?' · 近 30 天':' · 暂无数据';
     toggle.hidden=origins.length>0 && !demo;
