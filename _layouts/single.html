@@ -7,7 +7,9 @@
   {% assign base_path = site.baseurl | default: "" %}
   {% include masthead.html %}
   <main id="main">
-    {% include sidebar.html %}
+    {% unless page.collection == "posts" %}
+      {% include sidebar.html %}
+    {% endunless %}
     <article class="page">
       <div class="page__inner-wrap">
         <header>
@@ -30,6 +32,6 @@
       </div>
     </footer>
   </div>
-  <script src="{{ '/assets/js/profile.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/profile.js' | relative_url }}?v=2"></script>
 </body>
 </html>
